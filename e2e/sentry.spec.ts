@@ -9,7 +9,7 @@ test("client errors are sent to Sentry via the tunnel route", async ({
   const envelopes: string[] = []
 
   await page.route(/\.sentry\.io\//, (route) => route.abort())
-  await page.route("**/monitoring?**", async (route) => {
+  await page.route(/\/monitoring(\?|$)/, async (route) => {
     envelopes.push(route.request().postDataBuffer()?.toString("utf8") ?? "")
     await route.fulfill({ status: 200, body: "{}" })
   })
